@@ -10,7 +10,7 @@ for(const button of document.querySelectorAll('[data-device]')){
     document.getElementById('loading').hidden=true;
     const frame=document.createElement('iframe');
     frame.title='Super West · Patrulha dos EPIs';
-    frame.src='../../scorm/super-west/v2.8.0/index.html?device='+button.dataset.device;
+    frame.src='../../scorm/super-west/v2.9.0/index.html?device='+button.dataset.device;
     frame.allowFullscreen=true;
     document.getElementById('stage').prepend(frame);
     frame.focus();
