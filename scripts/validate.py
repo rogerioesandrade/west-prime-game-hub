@@ -60,3 +60,12 @@ for info in compact['files']:
     with target.open('rb') as stream: assert hashlib.file_digest(stream,'sha256').hexdigest()==info['sha256']
 assert (DIST/'jogar/nr13-compacto/index.html').exists()
 print('PASS: segunda versão compacta e integridade de todos os seus arquivos.')
+
+west = json.loads((ROOT / 'game-release-super-west.json').read_text(encoding='utf-8'))
+west_game = DIST / 'scorm/super-west' / ('v' + west['version'])
+assert (DIST / 'jogar/super-west/index.html').is_file()
+variants = (west_game / 'variants.js').read_text(encoding='utf-8')
+assert 'OpenGLES3' in variants and '.gz"' not in variants
+for name in re.findall(r'"(Build/[^"]+)"', variants):
+    assert (west_game / name).is_file(), name
+print('PASS: entrada e arquivos WebGL 2 do Super West.')

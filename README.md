@@ -25,7 +25,7 @@ Para atualizar: publicar primeiro o ZIP na release, atualizar o manifesto e envi
 
 ## Prévia local
 
-    python scripts/build.py --game-zip /caminho/WG_NR13_GALPAO_SCORM12_PC_SMARTPHONE_v2.0.0.zip --compact-zip /caminho/WG_NR13_COMPACTO_SCORM12_PC_SMARTPHONE_v2.1.1.zip
+    python scripts/build.py --game-zip /caminho/WG_NR13_GALPAO_SCORM12_PC_SMARTPHONE_v2.0.0.zip --compact-zip /caminho/WG_NR13_COMPACTO_SCORM12_PC_SMARTPHONE_v2.1.1.zip --super-west-zip /caminho/SuperWest-Unity-WebGL-SCORM12.zip
     python scripts/validate.py
     python -m http.server 8080 --directory dist
 
@@ -57,3 +57,7 @@ Na versão compacta, Andar rápido fica à direita; Interagir fica ao lado do co
 
 ### Revisão 2.1.1
 Captura do mouse no PC com recuperação por clique após perda de foco; lente dos instrumentos com mistura alfa coerente; ronda com trajetos encurtados após verificar piso e passagem; orientação ao passar pelas setas; pulsos nas bordas dos comandos de progresso. Textos não recebem escala animada. O progresso compacto mantém a chave da 2.1.0 para permitir retomada, sem apagar a sessão anterior.
+
+## Super West · Patrulha dos EPIs
+
+Demo Unity WebGL 2 com seleção de computador e celular em [Jogar Super West](public/jogar/super-west/index.html). O SCORM 1.2 vem da release `super-west-v2.7.0`. Ao coletar o Certificado West, saldos positivos são multiplicados por 22. Com zero ou saldo negativo, a pontuação passa para 1.

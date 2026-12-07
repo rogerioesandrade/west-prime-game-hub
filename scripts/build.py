@@ -28,7 +28,24 @@ def verify_archive(archive, manifest):
             if hashlib.file_digest(stream, 'sha256').hexdigest() != wanted['sha256']:
                 raise ValueError('SHA256 divergente: ' + name)
 
-def build(package, compact_package):
+def unpack_super_west(package, dist):
+    import gzip
+    manifest = json.loads((ROOT / 'game-release-super-west.json').read_text(encoding='utf-8'))
+    if package.stat().st_size != manifest['bytes'] or sha256(package) != manifest['sha256']:
+        raise ValueError('Pacote Super West divergente.')
+    game = dist / 'scorm/super-west' / ('v' + manifest['version'])
+    with zipfile.ZipFile(package) as archive:
+        verify_archive(archive, manifest)
+        archive.extractall(game)
+    # Pages serves static files without the Content-Encoding needed by Unity's gzip export.
+    for packed in (game / 'Build').glob('*.gz'):
+        with gzip.open(packed, 'rb') as source, packed.with_suffix('').open('wb') as target:
+            shutil.copyfileobj(source, target)
+        packed.unlink()
+    variants = game / 'variants.js'
+    variants.write_text(variants.read_text(encoding='utf-8').replace('.gz"', '"'), encoding='utf-8')
+
+def build(package, compact_package, super_west_package):
     manifest = json.loads((ROOT / 'game-release.json').read_text(encoding='utf-8'))
     package = package.resolve()
     if package.stat().st_size != manifest['bytes'] or sha256(package) != manifest['sha256']:
@@ -59,6 +76,7 @@ def build(package, compact_package):
     (dist / 'nr13-ready.json').write_text(json.dumps({
         'ready': True, 'version': manifest['version'], 'sha256': manifest['sha256']
     }) + '\n', encoding='utf-8')
+    unpack_super_west(super_west_package, dist)
     all_files = [p for p in dist.rglob('*') if p.is_file()]
     total = sum(p.stat().st_size for p in all_files)
     if total >= 1_000_000_000:
@@ -70,5 +88,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--game-zip', required=True, type=Path)
     parser.add_argument('--compact-zip', required=True, type=Path)
+    parser.add_argument('--super-west-zip', required=True, type=Path)
     args = parser.parse_args()
-    build(args.game_zip, args.compact_zip)
+    build(args.game_zip, args.compact_zip, args.super_west_zip)
