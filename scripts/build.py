@@ -28,9 +28,9 @@ def verify_archive(archive, manifest):
             if hashlib.file_digest(stream, 'sha256').hexdigest() != wanted['sha256']:
                 raise ValueError('SHA256 divergente: ' + name)
 
-def unpack_super_west(package, dist):
+def unpack_super_west(package, dist, manifest_name):
     import gzip
-    manifest = json.loads((ROOT / 'game-release-super-west.json').read_text(encoding='utf-8'))
+    manifest = json.loads((ROOT / manifest_name).read_text(encoding='utf-8'))
     if package.stat().st_size != manifest['bytes'] or sha256(package) != manifest['sha256']:
         raise ValueError('Pacote Super West divergente.')
     game = dist / 'scorm/super-west' / ('v' + manifest['version'])
@@ -45,7 +45,13 @@ def unpack_super_west(package, dist):
     variants = game / 'variants.js'
     variants.write_text(variants.read_text(encoding='utf-8').replace('.gz"', '"'), encoding='utf-8')
 
-def build(package, compact_package, super_west_package):
+    for name in ('Desktop', 'Mobile'):
+        with (game / 'Build' / (name + '.data')).open('rb') as data:
+            if data.read(16) != b'UnityWebData1.0\0':
+                raise ValueError('Arquivo Unity inválido: ' + name)
+    return game
+
+def build(package, compact_package, super_west_package, previous_package):
     manifest = json.loads((ROOT / 'game-release.json').read_text(encoding='utf-8'))
     package = package.resolve()
     if package.stat().st_size != manifest['bytes'] or sha256(package) != manifest['sha256']:
@@ -76,7 +82,22 @@ def build(package, compact_package, super_west_package):
     (dist / 'nr13-ready.json').write_text(json.dumps({
         'ready': True, 'version': manifest['version'], 'sha256': manifest['sha256']
     }) + '\n', encoding='utf-8')
-    unpack_super_west(super_west_package, dist)
+    current = unpack_super_west(super_west_package, dist, 'game-release-super-west.json')
+    previous = unpack_super_west(previous_package, dist, 'game-release-super-west-previous.json')
+    # Cached drivers need their original binaries. Fresh visits use the current build.
+    redirect = ('<!doctype html><meta charset="utf-8"><script>'
+                'location.replace("../' + current.name + '/index.html"+location.search+location.hash)'
+                '</script>')
+    (previous / 'index.html').write_text(redirect, encoding='utf-8')
+    (current.parent / 'current.json').write_text(json.dumps({'directory': current.name}), encoding='utf-8')
+    driver = current / 'driver.js'
+    source = driver.read_text(encoding='utf-8')
+    entry = 'await createUnityInstance(canvas,'
+    if source.count(entry) != 1:
+        raise ValueError('Entrada do player Unity desconhecida.')
+    guard = (ROOT / 'scripts/verified-unity.js').read_text(encoding='utf-8')
+    driver.write_text(source.replace(entry, 'await createVerifiedUnityInstance(canvas,') + '\n' + guard,
+                      encoding='utf-8')
     all_files = [p for p in dist.rglob('*') if p.is_file()]
     total = sum(p.stat().st_size for p in all_files)
     if total >= 1_000_000_000:
@@ -89,5 +110,6 @@ if __name__ == '__main__':
     parser.add_argument('--game-zip', required=True, type=Path)
     parser.add_argument('--compact-zip', required=True, type=Path)
     parser.add_argument('--super-west-zip', required=True, type=Path)
+    parser.add_argument('--previous-super-west-zip', required=True, type=Path)
     args = parser.parse_args()
-    build(args.game_zip, args.compact_zip, args.super_west_zip)
+    build(args.game_zip, args.compact_zip, args.super_west_zip, args.previous_super_west_zip)
