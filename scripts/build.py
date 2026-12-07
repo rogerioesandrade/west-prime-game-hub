@@ -51,7 +51,7 @@ def unpack_super_west(package, dist, manifest_name):
                 raise ValueError('Arquivo Unity inválido: ' + name)
     return game
 
-def build(package, compact_package, super_west_package, previous_package):
+def build(package, compact_package, super_west_package, previous_package, archived_packages):
     manifest = json.loads((ROOT / 'game-release.json').read_text(encoding='utf-8'))
     package = package.resolve()
     if package.stat().st_size != manifest['bytes'] or sha256(package) != manifest['sha256']:
@@ -88,7 +88,11 @@ def build(package, compact_package, super_west_package, previous_package):
     redirect = ('<!doctype html><meta charset="utf-8"><script>'
                 'location.replace("../' + current.name + '/index.html"+location.search+location.hash)'
                 '</script>')
-    (previous / 'index.html').write_text(redirect, encoding='utf-8')
+    older = [previous]
+    for manifest_name, package in archived_packages:
+        older.append(unpack_super_west(Path(package), dist, manifest_name))
+    for directory in older:
+        (directory / 'index.html').write_text(redirect, encoding='utf-8')
     (current.parent / 'current.json').write_text(json.dumps({'directory': current.name}), encoding='utf-8')
     driver = current / 'driver.js'
     source = driver.read_text(encoding='utf-8')
@@ -111,5 +115,7 @@ if __name__ == '__main__':
     parser.add_argument('--compact-zip', required=True, type=Path)
     parser.add_argument('--super-west-zip', required=True, type=Path)
     parser.add_argument('--previous-super-west-zip', required=True, type=Path)
+    parser.add_argument('--archived-super-west', nargs=2, action='append', default=[],
+                        metavar=('MANIFEST', 'ZIP'))
     args = parser.parse_args()
-    build(args.game_zip, args.compact_zip, args.super_west_zip, args.previous_super_west_zip)
+    build(args.game_zip, args.compact_zip, args.super_west_zip, args.previous_super_west_zip, args.archived_super_west)
