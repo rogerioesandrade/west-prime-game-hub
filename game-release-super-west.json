@@ -1,14 +1,19 @@
 {
-  "version": "2.9.0",
-  "tag": "super-west-v2.9.0",
+  "version": "2.10.0",
+  "tag": "super-west-v2.10.0",
   "asset": "SuperWest-Unity-WebGL-SCORM12.zip",
-  "bytes": 14967898,
-  "sha256": "f9c7aeb6ae4d6df2cfdc9785d95c8c18449a37f1a74197c286eaf2cc4d339bf8",
+  "bytes": 14992850,
+  "sha256": "317637e8ddeb4f795e4cf8bc4baa33cfc143dfccec30efab950020e91db67781",
   "files": [
     {
+      "path": "Creditos-bandeiras.txt",
+      "bytes": 623,
+      "sha256": "04d895a1316f0ba3cc999149ccbb8dfc71aa55888a21bf4884a7efb17dea9a2e"
+    },
+    {
       "path": "driver.js",
-      "bytes": 6511,
-      "sha256": "cd5d0b6e744448755a83c5352d9dc3825696ed0dc711fd86aa2395b990ca188e"
+      "bytes": 6512,
+      "sha256": "f9b8915942488bd83fe58f820b50546102712efcc6d374761ce84d5b5eb53a69"
     },
     {
       "path": "index.html",
@@ -18,27 +23,27 @@
     {
       "path": "Build/Desktop.loader.js",
       "bytes": 27914,
-      "sha256": "d4846db3628fdce4b9ff74f05bb5a3fe7895e93a0a570eb867b50f57e1448f8f"
+      "sha256": "6ec07d61eef4e4c9e4b3299dd24b71a84304993783cb7289ddb4239cc0f24b37"
     },
     {
       "path": "Build/Desktop.data.gz",
-      "bytes": 5577389,
-      "sha256": "8407a7fc57fb804fe4317c7670e874a22fe4bda9fe8b5a65fb6ca0afed83f29b"
+      "bytes": 5587983,
+      "sha256": "afc88024355feafb823215ad9854840281f00f0858adfe692f7b7ba482167c11"
     },
     {
       "path": "Build/Desktop.framework.js.gz",
       "bytes": 62241,
-      "sha256": "40b6a412d3bad380ffd649106c243fccb2a3615627885a69b969ebbcabe91149"
+      "sha256": "8a12e34770c52fbb0e3dbb11f6cdee771abb053794f4fd1fbcc0dcee9d65a194"
     },
     {
       "path": "Build/Desktop.wasm.gz",
-      "bytes": 3973017,
-      "sha256": "0260642fcf3e2487400203430e934729d8327cc74483633a05124af08bebf05f"
+      "bytes": 3969594,
+      "sha256": "3619e87ed78e5c7729ea111128f7509b08f6d77b9a707b27317158b9fe32853f"
     },
     {
       "path": "Build/Mobile.data.gz",
-      "bytes": 5339766,
-      "sha256": "7f888f3d82f4f39855435da971aa50ce4720dd18487db10837d638d2f36b22e5"
+      "bytes": 5357072,
+      "sha256": "da147b41cdfe215bfb37da7644b8e18e15163c97055cc8928726f41e8abc9929"
     },
     {
       "path": "variants.js",
@@ -47,8 +52,8 @@
     },
     {
       "path": "imsmanifest.xml",
-      "bytes": 959,
-      "sha256": "cf493e8eddf8a258b90b63756fdd466924d38ebd03707b436c991aafba597ce1"
+      "bytes": 997,
+      "sha256": "8ba7eaebd49c0c45af7e80fad859f1731fdd2b15aff22fd0d6461ad139d8b0b9"
     }
   ]
 }
