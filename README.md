@@ -60,4 +60,6 @@ Captura do mouse no PC com recuperação por clique após perda de foco; lente d
 
 ## Super West · Patrulha dos EPIs
 
-Demo Unity WebGL 2 com seleção de computador e celular em [Jogar Super West](public/jogar/super-west/index.html). O SCORM 1.2 vem da release `super-west-v2.7.0`. Ao coletar o Certificado West, saldos positivos são multiplicados por 22. Com zero ou saldo negativo, a pontuação passa para 1.
+Demo Unity WebGL 2 com seleção de computador e celular em [Jogar Super West](public/jogar/super-west/index.html). O SCORM 1.2 vem da release `super-west-v2.8.0`. Ao coletar o Certificado West, saldos positivos são multiplicados por 22. Com zero ou saldo negativo, a pontuação passa para 1.
+
+O percurso tem oito paisagens ilustradas. A Igreja de Sant’Anna em Macaé, o Pão de Açúcar no Rio, a Terceira Ponte em Vitória, a Fazenda Colubandê em São Gonçalo, a Ponte Barcelos Martins em Campos, a Praça da Baleia em Rio das Ostras, o Museu do Café em Santos e a Fortaleza de São Miguel em Luanda orientam o voo entre portos e embarcações de apoio offshore.
