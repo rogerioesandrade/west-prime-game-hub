@@ -47,6 +47,8 @@ jobs:
           gh release download super-west-v2.13.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.13.0
           gh release download super-west-v2.14.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.14.0
       - name: Montar e validar o site
+        env:
+          SUPER_WEST_RANKING_URL: ${{ vars.SUPER_WEST_RANKING_URL }}
         run: |
           asset=$(python -c "import json; print(json.load(open('game-release.json'))['asset'])")
           compact=$(python -c "import json; print(json.load(open('game-release-compact.json'))['asset'])")

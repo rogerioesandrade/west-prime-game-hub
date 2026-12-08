@@ -1,5 +1,7 @@
 """Build a standalone Pages site from the verified NR-13 release. Python 3.11+."""
 from pathlib import Path, PurePosixPath
+import os
+from urllib.parse import urlsplit
 import argparse
 import hashlib
 import json
@@ -102,6 +104,15 @@ def build(package, compact_package, super_west_package, previous_package, archiv
     guard = (ROOT / 'scripts/verified-unity.js').read_text(encoding='utf-8')
     driver.write_text(source.replace(entry, 'await createVerifiedUnityInstance(canvas,') + '\n' + guard,
                       encoding='utf-8')
+    endpoint = os.environ.get('SUPER_WEST_RANKING_URL', '').strip()
+    if endpoint:
+        parsed = urlsplit(endpoint)
+        if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+            raise ValueError('Configure um endereço HTTPS público para o ranking.')
+        arcade = current / 'arcade.js'
+        client = (ROOT / 'ranking/client.js').read_text(encoding='utf-8-sig')
+        with arcade.open('a', encoding='utf-8') as output:
+            output.write('\n' + client + '\nenableSharedRanking(' + json.dumps(endpoint) + ');\n')
     all_files = [p for p in dist.rglob('*') if p.is_file()]
     total = sum(p.stat().st_size for p in all_files)
     if total >= 1_000_000_000:
