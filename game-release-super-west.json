@@ -1,9 +1,9 @@
 {
-  "version": "2.16.0",
-  "tag": "super-west-v2.16.0",
+  "version": "2.17.0",
+  "tag": "super-west-v2.17.0",
   "asset": "SuperWest-Unity-WebGL-SCORM12.zip",
-  "bytes": 15864566,
-  "sha256": "4f0362ff8251f5b67f297109be831b2c938eac56f82dccbb20801a2632ca76a8",
+  "bytes": 15865365,
+  "sha256": "3cf4eb2d42d40dbc11e56c58e91c21a6f52455b44103673127a2a5cf6b46880a",
   "files": [
     {
       "path": "arcade.css",
@@ -27,8 +27,8 @@
     },
     {
       "path": "driver.js",
-      "bytes": 7804,
-      "sha256": "c12a36921c08f4f998930eaec0513211ed91aed4fe9095d853ddb8c6261c4a3a"
+      "bytes": 8738,
+      "sha256": "d42e3eadcf03c42e073539942486bafdfae4bb3cbb9241026c82dd5261bfcef6"
     },
     {
       "path": "fullscreen.js",
@@ -37,8 +37,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 6823,
-      "sha256": "ccb6da03a06fce6d8acc70054cda311d4d79a933ffd885e3310516d0ecdaec44"
+      "bytes": 7026,
+      "sha256": "bdca3935bf70233573268f8953cb86b48f753b00435895f3832554e66f657a46"
     },
     {
       "path": "swipe.png",
@@ -48,27 +48,27 @@
     {
       "path": "Build/Desktop.loader.js",
       "bytes": 27914,
-      "sha256": "92cbef25c34629b73fc746c50c6f094ffa0c3762e2e1355afda85a0f06bc4c24"
+      "sha256": "4c545fd8118dc0839a2e8836348696cacfaa88daf5ee6f6bdd68dc75b307c7a3"
     },
     {
       "path": "Build/Desktop.data.gz",
-      "bytes": 6386026,
-      "sha256": "a538f920f94e09e09496313613640da4214c6f870fc0e43d943032f2bd385e4b"
+      "bytes": 6386349,
+      "sha256": "bdffe735b7689cdb235dad303c12d50bd787328bf730a510dd0fa69748c48acc"
     },
     {
       "path": "Build/Desktop.framework.js.gz",
       "bytes": 62241,
-      "sha256": "4974648df6f86c032625764125119ae551a0a2c514f5ca42341aa78082c65140"
+      "sha256": "b9b32c83a20140b2871ebd1681a855591d73ca47a8d1399e8f2f2731bc4cefc6"
     },
     {
       "path": "Build/Desktop.wasm.gz",
-      "bytes": 3992061,
-      "sha256": "02abae37682cabe2ed8420c93fcbd82a6bf91cef37d9e7839a48cad4df1da3b0"
+      "bytes": 3991872,
+      "sha256": "66f3dfb4da77b910606ae62d3af355fef000acedf33f71178334e3c65c10852c"
     },
     {
       "path": "Build/Mobile.data.gz",
-      "bytes": 5385745,
-      "sha256": "eeb7987fefeb8742b8363d4312422d192afe0115c230590f724f67799c92207c"
+      "bytes": 5386046,
+      "sha256": "ea55294e49c84ea685dbdd50bf284359c30f3200662d6df821bf803af94e4b81"
     },
     {
       "path": "variants.js",

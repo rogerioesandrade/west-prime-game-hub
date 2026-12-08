@@ -15,7 +15,7 @@ touch.addEventListener('change', syncOrientationHint);
 
 async function start() {
   retry.hidden = true;
-  loading.querySelector('h1').textContent = 'Carregando Super West…';
+  loading.querySelector('h1').textContent = 'Carregando Cenário';
   let directory;
   try {
     const response = await fetch('../../scorm/super-west/current.json', {cache: 'no-store'});

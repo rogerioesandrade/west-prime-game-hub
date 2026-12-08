@@ -47,6 +47,7 @@ jobs:
           gh release download super-west-v2.13.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.13.0
           gh release download super-west-v2.14.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.14.0
           gh release download super-west-v2.15.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.15
+          gh release download super-west-v2.16.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.16
       - name: Montar e validar o site
         env:
           SUPER_WEST_PUBLISHABLE_KEY: ${{ vars.SUPER_WEST_PUBLISHABLE_KEY }}
