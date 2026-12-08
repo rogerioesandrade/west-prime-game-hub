@@ -45,11 +45,12 @@ jobs:
           gh release download super-west-v2.12.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.12
           gh release download super-west-v2.12.1 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.12.1
           gh release download super-west-v2.13.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.13.0
+          gh release download super-west-v2.14.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.14.0
       - name: Montar e validar o site
         run: |
           asset=$(python -c "import json; print(json.load(open('game-release.json'))['asset'])")
           compact=$(python -c "import json; print(json.load(open('game-release-compact.json'))['asset'])")
-          python scripts/build.py --game-zip ".cache/$asset" --compact-zip ".cache/$compact" --super-west-zip ".cache/SuperWest-Unity-WebGL-SCORM12.zip" --previous-super-west-zip ".cache/previous/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-210.json ".cache/2.10/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-211.json ".cache/2.11/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-212.json ".cache/2.12/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-2121.json ".cache/2.12.1/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-213.json ".cache/2.13.0/SuperWest-Unity-WebGL-SCORM12.zip"
+          python scripts/build.py --game-zip ".cache/$asset" --compact-zip ".cache/$compact" --super-west-zip ".cache/SuperWest-Unity-WebGL-SCORM12.zip" --previous-super-west-zip ".cache/previous/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-210.json ".cache/2.10/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-211.json ".cache/2.11/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-212.json ".cache/2.12/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-2121.json ".cache/2.12.1/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-213.json ".cache/2.13.0/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-214.json ".cache/2.14.0/SuperWest-Unity-WebGL-SCORM12.zip"
           python scripts/validate.py
       - uses: actions/upload-pages-artifact@v4
         with:
