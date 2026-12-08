@@ -1,5 +1,5 @@
 // Loaded after the SCORM arcade UI when a public leaderboard endpoint is configured.
-function enableSharedRanking(endpoint) {
+function enableSharedRanking(endpoint, publishableKey = '') {
   const form = document.getElementById('entry-form');
   const field = document.getElementById('arcade-name');
   const status = document.getElementById('rank-status');
@@ -16,6 +16,9 @@ function enableSharedRanking(endpoint) {
 
   async function update(options = {}) {
     const version = ++revision;
+    if (publishableKey) {
+      options = {method:'POST', body:'{}', ...options, headers:{'Content-Type':'application/json',apikey:publishableKey}};
+    }
     const response = await fetch(endpoint, {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(10000), ...options});
     if (!response.ok) throw new Error('Ranking indisponível');
     const rows = await response.json();

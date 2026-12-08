@@ -109,10 +109,15 @@ def build(package, compact_package, super_west_package, previous_package, archiv
         parsed = urlsplit(endpoint)
         if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
             raise ValueError('Configure um endereço HTTPS público para o ranking.')
+        key = os.environ.get('SUPER_WEST_PUBLISHABLE_KEY', '').strip()
+        if key and not key.startswith('sb_publishable_'):
+            raise ValueError('O cliente aceita apenas chaves publicáveis do Supabase.')
         arcade = current / 'arcade.js'
         client = (ROOT / 'ranking/client.js').read_text(encoding='utf-8-sig')
         with arcade.open('a', encoding='utf-8') as output:
-            output.write('\n' + client + '\nenableSharedRanking(' + json.dumps(endpoint) + ');\n')
+            output.write('\n' + client + '\nenableSharedRanking(' + json.dumps(endpoint) + ',' + json.dumps(key) + ');\n')
+        index = current / 'index.html'
+        index.write_text(index.read_text(encoding='utf-8').replace('src="arcade.js"', 'src="arcade.js?v=' + sha256(arcade)[:12] + '"'), encoding='utf-8')
     all_files = [p for p in dist.rglob('*') if p.is_file()]
     total = sum(p.stat().st_size for p in all_files)
     if total >= 1_000_000_000:
