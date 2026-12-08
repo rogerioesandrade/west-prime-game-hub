@@ -1,0 +1,64 @@
+{
+  "version": "2.12.0",
+  "tag": "super-west-v2.12.0",
+  "asset": "SuperWest-Unity-WebGL-SCORM12.zip",
+  "bytes": 15834224,
+  "sha256": "3267bf8402879ca9be2a7a649990aeba9cbd626a3ae491e29483bfa03699ddce",
+  "files": [
+    {
+      "path": "audio.js",
+      "bytes": 2963,
+      "sha256": "e8b6fc5f6dc82f6815b8b187155d692ab19b4448c7132a844bd7c96f6570e2b7"
+    },
+    {
+      "path": "Creditos-bandeiras.txt",
+      "bytes": 623,
+      "sha256": "04d895a1316f0ba3cc999149ccbb8dfc71aa55888a21bf4884a7efb17dea9a2e"
+    },
+    {
+      "path": "driver.js",
+      "bytes": 7883,
+      "sha256": "0af5123953bc5caff868201960044308e60a1b93b8cfef32b8d529fec00b0c61"
+    },
+    {
+      "path": "index.html",
+      "bytes": 3280,
+      "sha256": "e40fdec8f4e6043e01d04e85059349b70180323f469a2496fe51c1d4284ddc33"
+    },
+    {
+      "path": "Build/Desktop.loader.js",
+      "bytes": 27914,
+      "sha256": "15c72292cae7549d4bd877f96e1d71b3dafe58cc3091ce76609b5926e3b68a14"
+    },
+    {
+      "path": "Build/Desktop.data.gz",
+      "bytes": 6384483,
+      "sha256": "b508b01144b736da1fe9e51d6159d0217ccf31456c756a48082bd5fa33ca34dd"
+    },
+    {
+      "path": "Build/Desktop.framework.js.gz",
+      "bytes": 62241,
+      "sha256": "64912bdb1b30866df14810195ff5684305d487e3ee66d88a158033c911224ed9"
+    },
+    {
+      "path": "Build/Desktop.wasm.gz",
+      "bytes": 3985794,
+      "sha256": "9c674e6966c11229cd69467a2384067ea9c553697ab21baf290960e82357196a"
+    },
+    {
+      "path": "Build/Mobile.data.gz",
+      "bytes": 5383999,
+      "sha256": "07552d1fbc7486491953317c325c527f497289b88373eec0792b678e38507398"
+    },
+    {
+      "path": "variants.js",
+      "bytes": 430,
+      "sha256": "d6289348febdf28f600e5f430c15ee5eddb28724c0f1ddf520249ff80ba4b753"
+    },
+    {
+      "path": "imsmanifest.xml",
+      "bytes": 1021,
+      "sha256": "13a136ce8cc7b590393ef7547d523ace2075625137ec02698af0f6e3612b8287"
+    }
+  ]
+}

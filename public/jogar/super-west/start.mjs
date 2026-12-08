@@ -3,6 +3,7 @@ const key='west-prime:super-west:v2.7';
 let saved={};
 try { saved=JSON.parse(localStorage.getItem(key)||'{}'); } catch {}
 window.API=createScorm12Runtime(saved, values=>localStorage.setItem(key,JSON.stringify(values))).api;
+setupFlightFullscreen(document.getElementById('stage'),document.getElementById('flight-fullscreen'),()=>document.body.classList.contains('mobile'));
 for(const button of document.querySelectorAll('[data-device]')){
   button.onclick=async ()=>{
     const choices=document.querySelectorAll('[data-device]');
@@ -23,7 +24,7 @@ for(const button of document.querySelectorAll('[data-device]')){
     document.getElementById('loading').hidden=true;
     const frame=document.createElement('iframe');
     frame.title='Super West · Patrulha dos EPIs';
-    frame.src='../../scorm/super-west/'+directory+'/index.html?device='+button.dataset.device;
+    frame.src='../../scorm/super-west/'+directory+'/index.html?device='+button.dataset.device+'&hostFullscreen=1';
     frame.allowFullscreen=true;
     document.getElementById('stage').prepend(frame);
     frame.focus();
