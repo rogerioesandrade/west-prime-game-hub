@@ -27,6 +27,12 @@ for(const button of document.querySelectorAll('[data-device]')){
     frame.src='../../scorm/super-west/'+directory+'/index.html?device='+button.dataset.device+'&hostFullscreen=1';
     frame.allowFullscreen=true;
     document.getElementById('stage').prepend(frame);
+    window.addEventListener('message',event=>{
+      if(event.source!==frame.contentWindow || event.origin!==location.origin)return;
+      if(event.data?.superWest==='hub')location.assign('../../');
+      if(event.data?.superWest==='exit-fullscreen' && (document.fullscreenElement || document.webkitFullscreenElement))
+        (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    });
     frame.focus();
   };
 }

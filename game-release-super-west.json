@@ -1,10 +1,20 @@
 {
-  "version": "2.12.1",
-  "tag": "super-west-v2.12.1",
+  "version": "2.13.0",
+  "tag": "super-west-v2.13.0",
   "asset": "SuperWest-Unity-WebGL-SCORM12.zip",
-  "bytes": 15840933,
-  "sha256": "5ceaf5905b36f9c49bcdcf907b1a7088d7fd05078fa364b81dbee0b9bfb581c3",
+  "bytes": 15843907,
+  "sha256": "0aab2b7b6de5d2bc5cfe203a8e6c1e67a86dbc4981a46cfd1fc8dcb534d5193f",
   "files": [
+    {
+      "path": "arcade.css",
+      "bytes": 1157,
+      "sha256": "7b7d4ba6d5f475d345d8bfeb1afc935f931d5673e50246b0e4c6c87e5c151129"
+    },
+    {
+      "path": "arcade.js",
+      "bytes": 3809,
+      "sha256": "bbf65c5657826d74798578780a1e3311c9b33893aac7696d46af4a2e46653488"
+    },
     {
       "path": "audio.js",
       "bytes": 2963,
@@ -17,8 +27,8 @@
     },
     {
       "path": "driver.js",
-      "bytes": 8207,
-      "sha256": "1b9fd30a27486312fd0b07bc30f927653bb019bca936ae0a251ef9a6338926ab"
+      "bytes": 8225,
+      "sha256": "efe518b6efb741b43eaf25d458ca5e12d9dabd455faa9bcd7f1f9f32cdf2a717"
     },
     {
       "path": "fullscreen.js",
@@ -27,8 +37,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 3702,
-      "sha256": "cd818bc9a78a918f4e053d503fdab73e148c64152c06526817c833e3a3e013c7"
+      "bytes": 4913,
+      "sha256": "f5f84282de61a3916464549574e467d23d6337cb29ade18ef0f94a8aa1829e4b"
     },
     {
       "path": "Build/Desktop.loader.js",
@@ -62,8 +72,8 @@
     },
     {
       "path": "imsmanifest.xml",
-      "bytes": 1050,
-      "sha256": "47d9442f159b0f78ebe0279250c0f258af53a8e6e77b39ec43df77806268bc6b"
+      "bytes": 1101,
+      "sha256": "0fa87cc75add4c490875ccd2a56b0c9a270574a1e67bc90ae32596fe2ca90e09"
     }
   ]
 }
