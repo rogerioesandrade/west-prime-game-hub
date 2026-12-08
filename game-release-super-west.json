@@ -1,19 +1,19 @@
 {
-  "version": "2.17.0",
-  "tag": "super-west-v2.17.0",
+  "version": "2.17.1",
+  "tag": "super-west-v2.17.1",
   "asset": "SuperWest-Unity-WebGL-SCORM12.zip",
-  "bytes": 15865365,
-  "sha256": "3cf4eb2d42d40dbc11e56c58e91c21a6f52455b44103673127a2a5cf6b46880a",
+  "bytes": 15865692,
+  "sha256": "48a81933f23216f9ca5cd43edf0ec010346884459d5a2b4bfd0cf86eb9024f13",
   "files": [
     {
       "path": "arcade.css",
-      "bytes": 2594,
-      "sha256": "25cdcd493bbc57016dc48bc76f52da2be1ffe498b7430c0d052194d0309e4a6e"
+      "bytes": 3175,
+      "sha256": "1452e9a69c0f7b682ab675f50efeccb403b82c28c4f01aa60d1c22e810132e33"
     },
     {
       "path": "arcade.js",
-      "bytes": 5361,
-      "sha256": "fad0efa6c48247bb3df68367ad9b6c6da729e9e9debe108fc4929c72ce7798d9"
+      "bytes": 5862,
+      "sha256": "b38d7ccbe0778696f5dd4207dc216dc71e01d5b0dca207c5fd996d5b70e407a6"
     },
     {
       "path": "audio.js",
@@ -28,7 +28,7 @@
     {
       "path": "driver.js",
       "bytes": 8738,
-      "sha256": "d42e3eadcf03c42e073539942486bafdfae4bb3cbb9241026c82dd5261bfcef6"
+      "sha256": "a8e15412d4a5f71b1e183dfd17631e67ef4dc695148eff76c3197131fb933146"
     },
     {
       "path": "fullscreen.js",
@@ -37,8 +37,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7026,
-      "sha256": "bdca3935bf70233573268f8953cb86b48f753b00435895f3832554e66f657a46"
+      "bytes": 7135,
+      "sha256": "9fbddde3fb6c0818508a1e7522fe897e5a65d47dd6eb963bfc5cdabd126fd969"
     },
     {
       "path": "swipe.png",
