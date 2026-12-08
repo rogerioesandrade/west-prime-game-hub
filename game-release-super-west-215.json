@@ -1,0 +1,84 @@
+{
+  "version": "2.15.0",
+  "tag": "super-west-v2.15.0",
+  "asset": "SuperWest-Unity-WebGL-SCORM12.zip",
+  "bytes": 15864471,
+  "sha256": "7873df2a515cfaac9285c65b8b95cfdff446c015905a0d93fac1e0521a19c2e0",
+  "files": [
+    {
+      "path": "arcade.css",
+      "bytes": 2352,
+      "sha256": "abfb86590858fce553dde1560c5c132cbf21e54cf6e61f524827ebfef0017b8c"
+    },
+    {
+      "path": "arcade.js",
+      "bytes": 4947,
+      "sha256": "1bd6791c3ee42ff4545a9eda973165b3774ffbcc31cc451bc2d8178515cfe324"
+    },
+    {
+      "path": "audio.js",
+      "bytes": 2963,
+      "sha256": "e8b6fc5f6dc82f6815b8b187155d692ab19b4448c7132a844bd7c96f6570e2b7"
+    },
+    {
+      "path": "Creditos-bandeiras.txt",
+      "bytes": 623,
+      "sha256": "04d895a1316f0ba3cc999149ccbb8dfc71aa55888a21bf4884a7efb17dea9a2e"
+    },
+    {
+      "path": "driver.js",
+      "bytes": 8229,
+      "sha256": "026554415edaef08c799cf33b70e8a1cf64542193f6951e0575e24269ef52b8c"
+    },
+    {
+      "path": "fullscreen.js",
+      "bytes": 1559,
+      "sha256": "b8e31f69b316e3c605cc98919e4e3eaf6ab9b90c046df12380935c1de815a99e"
+    },
+    {
+      "path": "index.html",
+      "bytes": 5143,
+      "sha256": "2600050dd8d23e9bd72049f7fd70bbd6c0febb01a8f4dd1a7ab6eaad19e6bdd1"
+    },
+    {
+      "path": "swipe.png",
+      "bytes": 15190,
+      "sha256": "a1685211428642ea86dd4ee08f7244bb5fd382a9b6645310e073004e88b9d1e2"
+    },
+    {
+      "path": "Build/Desktop.loader.js",
+      "bytes": 27914,
+      "sha256": "1b1d4814e1ae9b6da5614d8ddc52e4fa8fc2884ed5fb8c764639267941c55cc7"
+    },
+    {
+      "path": "Build/Desktop.data.gz",
+      "bytes": 6386214,
+      "sha256": "10d13c273a75c6e413d69cb7973917917852e14932fd513bb0d3ba91783f6e3c"
+    },
+    {
+      "path": "Build/Desktop.framework.js.gz",
+      "bytes": 62241,
+      "sha256": "0d9610891b1d42da0e8fa80cddd654dd0bd1c3bf27e8374c97de1129f829a31e"
+    },
+    {
+      "path": "Build/Desktop.wasm.gz",
+      "bytes": 3992069,
+      "sha256": "2126afeb915cd7988759244bc0848b916ae60dc38291994cedeab3d01598386a"
+    },
+    {
+      "path": "Build/Mobile.data.gz",
+      "bytes": 5386077,
+      "sha256": "f003e121655595c62770f246ff53632987a5bda4127640dec5e27e5a23870f9e"
+    },
+    {
+      "path": "variants.js",
+      "bytes": 430,
+      "sha256": "d6289348febdf28f600e5f430c15ee5eddb28724c0f1ddf520249ff80ba4b753"
+    },
+    {
+      "path": "imsmanifest.xml",
+      "bytes": 1126,
+      "sha256": "3d19ed76b28dd06114cfea05a0a8624fad415459cfbf5feb6ebd07de3a345b47"
+    }
+  ]
+}

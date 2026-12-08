@@ -42,7 +42,7 @@ function enableSharedRanking(endpoint, publishableKey = '') {
   document.addEventListener('visibilitychange', refresh);
   window.addEventListener('online', refresh);
   const timer = setInterval(() => {
-    if (!document.querySelector('.panel').hidden || rankMenu.open) refresh();
+    if (!document.querySelector('.panel').hidden || pauseMenu.open || rankMenu.open) refresh();
   }, 3000);
   window.addEventListener('pagehide', () => clearInterval(timer), {once:true});
 

@@ -85,21 +85,6 @@ def build(package, compact_package, super_west_package, previous_package, archiv
         'ready': True, 'version': manifest['version'], 'sha256': manifest['sha256']
     }) + '\n', encoding='utf-8')
     current = unpack_super_west(super_west_package, dist, 'game-release-super-west.json')
-    index = current / 'index.html'
-    menu = index.read_text(encoding='utf-8')
-    marker = '<img id="swipe-hint"'
-    if menu.count(marker) != 1:
-        raise ValueError('Ícone de gesto ausente do menu inicial.')
-    controls = ('<div class="flight-controls"><div><strong>Computador</strong><br>'
-                'Use ↑ e ↓ ou W e S, ou clique e arraste com o mouse.</div>'
-                '<div><strong>Celular ou tablet</strong><br>'
-                'Deslize o dedo para cima ou para baixo para guiar o Super West.</div></div>')
-    menu = menu.replace(marker, controls + marker)
-    style = ('<style>.panel #swipe-hint{position:static;width:clamp(54px,11vh,84px);'
-             'flex:none;margin:0}.flight-controls{line-height:1.4}.flight-controls strong{color:#ffda6b}'
-             '@media(max-height:480px){.panel:has(#swipe-hint:not([hidden])){padding-left:3vw}'
-             '.panel:has(#swipe-hint:not([hidden])) .top-five{transform:none}}</style>')
-    index.write_text(menu.replace('</head>', style + '</head>'), encoding='utf-8')
     previous = unpack_super_west(previous_package, dist, 'game-release-super-west-previous.json')
     # Cached drivers need their original binaries. Fresh visits use the current build.
     redirect = ('<!doctype html><meta charset="utf-8"><script>'
