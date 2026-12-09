@@ -78,3 +78,5 @@ body,.header {background:rgb(var(--page));color:var(--ink)}
 @media(max-width:760px) {
   .hero .hero-photo {inset:0;background-position:center 8%;background-size:80% auto}
 }
+
+.test-area{padding-block:1.25rem 2.5rem}.test-area details{border-block:1px solid currentColor;padding-block:1rem}.test-area summary{cursor:pointer;font-weight:700}.test-game{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 0 .25rem}.test-game h3,.test-game p{margin:.25rem 0}
