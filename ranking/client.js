@@ -4,13 +4,21 @@ function enableSharedRanking(endpoint, publishableKey = '') {
   const field = document.getElementById('arcade-name');
   const status = document.getElementById('rank-status');
   const empty = document.getElementById('empty-leaders');
+  if (publishableKey && typeof loadFullBoard !== 'undefined') {
+    loadFullBoard = async () => {
+      const url = new URL('super_west_full_ranking', endpoint);
+      const response = await fetch(url, {method:'POST',headers:{apikey:publishableKey,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
+      if (!response.ok) throw new Error('Ranking indisponível');
+      return bestScores(await response.json());
+    };
+  }
   let revision = 0;
   let saving = false;
   let getting = false;
   let received = false;
   entries = [];
   document.getElementById('rank-title').textContent = 'Ranking geral';
-  showRows(document.getElementById('leaders'), 5);
+  showRows(document.getElementById('leaders'), 10);
   empty.hidden = false;
   empty.textContent = 'Carregando recordes…';
 
@@ -26,7 +34,7 @@ function enableSharedRanking(endpoint, publishableKey = '') {
     if (version !== revision) return;
     entries = bestScores(rows);
     received = true;
-    showRows(document.getElementById('leaders'), 5);
+    showRows(document.getElementById('leaders'), 10);
     showRows();
     empty.textContent = 'Nenhum placar registrado';
     empty.hidden = entries.length > 0;
