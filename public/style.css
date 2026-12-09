@@ -66,3 +66,15 @@ body,.header {background:rgb(var(--page));color:var(--ink)}
   .theme-picker {grid-row:1;grid-column:2}
   .nav-help {padding:5px 0}
 }
+
+.hero .hero-photo {
+  inset:0 0 0 35%;
+  background: url('./west-prime-transparent.png') no-repeat 70% center / min(85%,850px) auto;
+  opacity:.24;
+}
+.card-actions .apk-download {border:1px solid var(--edge);color:var(--ink)}
+.card-actions .apk-download:hover {border-color:var(--accent);color:var(--accent)}
+.card-actions {margin-top:16px;flex-wrap:wrap}
+@media(max-width:760px) {
+  .hero .hero-photo {inset:0;background-position:center 8%;background-size:80% auto}
+}

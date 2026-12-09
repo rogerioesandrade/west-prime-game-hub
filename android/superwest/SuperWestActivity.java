@@ -3,6 +3,9 @@ package br.com.westprime.superwest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.widget.LinearLayout;
+import android.widget.Button;
+import android.app.DownloadManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -31,6 +34,8 @@ public final class SuperWestActivity extends Activity {
     private final Runnable rollback = () -> finishTrial(false);
     private android.widget.TextView status;
     private FrameLayout frame;
+    private LinearLayout hubPanel;
+    private WebView hub;
     private View fullscreen;
     private WebChromeClient.CustomViewCallback fullscreenCallback;
 
@@ -88,12 +93,7 @@ public final class SuperWestActivity extends Activity {
                 if (!request.isForMainFrame()) return false;
                 String address = request.getUrl().toString();
                 if (address.equals(GAME + "&release=" + selected)) return false;
-                if (address.equals(HOME)) {
-                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(HOME))); }
-                    catch (ActivityNotFoundException e) {
-                        new AlertDialog.Builder(SuperWestActivity.this).setMessage("Nenhum navegador disponível para abrir o Game HUB.").setPositiveButton("OK", null).show();
-                    }
-                }
+                if (address.equals(HOME)) openHub();
                 return true;
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
@@ -124,6 +124,69 @@ public final class SuperWestActivity extends Activity {
         active = getPreferences(MODE_PRIVATE).getString("active",embedded);
         if (!active.matches("[0-9a-f]{64}") || !updates.file(active).isFile()) active=embedded;
         checkGame();
+    }
+
+    private void openHub() {
+        if (hubPanel != null) return;
+        exitFullscreen();
+        browser.setVisibility(View.GONE);
+        hubPanel = new LinearLayout(this);
+        hubPanel.setOrientation(LinearLayout.VERTICAL);
+        hubPanel.setBackgroundColor(Color.rgb(8,19,33));
+        Button back = new Button(this);
+        back.setText("← Voltar ao Super West");
+        back.setAllCaps(false);
+        back.setOnClickListener(v -> closeHub());
+        hubPanel.addView(back, -2, -2);
+        hub = new WebView(this);
+        hub.getSettings().setJavaScriptEnabled(true);
+        hub.getSettings().setDomStorageEnabled(true);
+        hub.getSettings().setAllowFileAccess(false);
+        hub.getSettings().setAllowContentAccess(false);
+        hub.getSettings().setUseWideViewPort(true);
+        hubPanel.addView(hub, new LinearLayout.LayoutParams(-1,0,1));
+        frame.addView(hubPanel);
+        hub.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (!request.isForMainFrame()) return false;
+                String address = request.getUrl().toString();
+                if (address.startsWith(HOME+"jogar/super-west/")) { closeHub(); return true; }
+                if (address.startsWith(HOME)) return false;
+                if ("https".equals(request.getUrl().getScheme())) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl())); }
+                    catch (ActivityNotFoundException ignored) {}
+                }
+                return true;
+            }
+            @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (!request.isForMainFrame() || hub != view || isFinishing()) return;
+                new AlertDialog.Builder(SuperWestActivity.this).setMessage("Conecte-se à internet para abrir o catálogo.")
+                    .setPositiveButton("Tentar novamente", (d,b) -> view.reload())
+                    .setNegativeButton("Voltar ao jogo", (d,b) -> closeHub()).show();
+            }
+        });
+        hub.setDownloadListener((url, agent, disposition, mime, size) -> {
+            if (!url.equals(HOME+"downloads/Super-West.apk")) return;
+            DownloadManager.Request download = new DownloadManager.Request(Uri.parse(url));
+            download.setTitle("Super West.apk");
+            download.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            if (android.os.Build.VERSION.SDK_INT >= 29)
+                download.setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS,"Super-West.apk");
+            ((DownloadManager)getSystemService(DOWNLOAD_SERVICE)).enqueue(download);
+        });
+        hub.loadUrl(HOME);
+    }
+
+    private void closeHub() {
+        if (hubPanel == null) return;
+        hub.stopLoading();
+        hubPanel.removeView(hub);
+        frame.removeView(hubPanel);
+        hub.destroy();
+        hub = null;
+        hubPanel = null;
+        browser.setVisibility(View.VISIBLE);
+        browser.requestFocus();
     }
 
     private void checkGame() {
@@ -180,7 +243,8 @@ public final class SuperWestActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (fullscreen != null) exitFullscreen();
+        if (hubPanel != null) { if (hub.canGoBack()) hub.goBack(); else closeHub(); }
+        else if (fullscreen != null) exitFullscreen();
         else if (browser.canGoBack()) browser.goBack();
         else super.onBackPressed();
     }
