@@ -15,3 +15,54 @@
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.brand-symbol{display:block;position:relative;overflow:hidden;width:100px;height:58px;flex:none}.brand-symbol img{position:absolute;max-width:none!important;width:280px!important;height:auto;left:-10px;top:-17px}.brand-wordmark{font:900 24px Arial,sans-serif;color:#fff;white-space:nowrap;letter-spacing:.3px}.brand-wordmark b{color:#e6bc48}.brand-wordmark small{display:block;font:400 11px Arial,sans-serif;letter-spacing:0;margin-top:5px;color:#edf2f7}.platform-subtitle{color:#e6bc48!important;font-weight:600!important}@media(max-width:600px){.brand{gap:6px}.brand-symbol{width:64px;height:40px}.brand-symbol img{width:180px!important;left:-6px;top:-10px}.brand-wordmark{font-size:18px}.brand-wordmark small{font-size:9px}}
 
 #super-west .simulator-art{background:linear-gradient(140deg,#163854,#0a1a29)}.patrol-cover{position:absolute;width:74%;height:68%;object-fit:contain;right:4%;top:2%}
+
+/* West Prime palettes. The original uses a lighter slate blue. */
+:root {
+  color-scheme: dark;
+  --page: 36,68,93;
+  --surface: #2f526d;
+  --ink: #f6f8fa;
+  --secondary: #d8e4ec;
+  --accent: #ffda80;
+  --edge: #69869b;
+}
+:root[data-theme=dark] {
+  --page: 8,19,33;
+  --surface: #0d1b2d;
+  --ink: #f3f5f7;
+  --secondary: #bac7d7;
+  --accent: #f0c65b;
+  --edge: #42546a;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --page: 242,246,248;
+  --surface: #fff;
+  --ink: #142e42;
+  --secondary: #3e566a;
+  --accent: #80570c;
+  --edge: #a6b8c4;
+}
+body,.header {background:rgb(var(--page));color:var(--ink)}
+.header,.simulator,.library-note,.count,.hero-bottom,dialog {border-color:var(--edge)}
+.theme-picker {display:flex;align-items:center;gap:7px;font-size:12px;color:var(--secondary)}
+.theme-picker select {font:inherit;font-weight:600;padding:8px;border:1px solid var(--edge);border-radius:5px;background:var(--surface);color:var(--ink)}
+.theme-picker select:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.brand-wordmark,.nav-active,.group-sign b,.library-note strong,.footer-brand,.dialog-close {color:var(--ink)}
+.brand-wordmark small,.header nav,.group-sign,.hero-description,.text-link,.hero-platforms,.hero-bottom,.hero-caption strong span,.count,.simulator-content>p,.library-note,.library-note>span,.footer,.footer-brand>span,.dialog-lead {color:var(--secondary)}
+.eyebrow,h1 em,.brand-wordmark b,.hero-caption small,.text-link span,.footer-brand b,.text-link:hover,.nav-help:hover,.header nav a:hover {color:var(--accent)}
+.hero::before {background:linear-gradient(90deg,rgb(var(--page)) 10%,rgba(var(--page),.94) 35%,rgba(var(--page),.08) 76%),linear-gradient(0deg,rgb(var(--page)),transparent 45%)}
+.hero-caption {background:rgba(var(--page),.94);padding:10px 12px;border-radius:6px}
+.hero-caption>a,.ready,.simulator,dialog {background:var(--surface);color:var(--ink)}
+.art-title {color:white}
+@media(max-width:760px) {
+  .hero::before {background:linear-gradient(0deg,rgb(var(--page)) 8%,rgba(var(--page),.96) 43%,rgba(var(--page),.12) 84%),linear-gradient(90deg,rgba(var(--page),.62),transparent)}
+}
+@media(max-width:600px) {
+  .header {height:auto;min-height:80px;display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding-block:8px}
+  .header nav {grid-column:1 / -1;grid-row:2;gap:18px}
+  .header nav .nav-active {display:block}
+  .nav-active::after {display:none}
+  .theme-picker {grid-row:1;grid-column:2}
+  .nav-help {padding:5px 0}
+}
