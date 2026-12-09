@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.com.cabramacho.naestrada" android:versionCode="2" android:versionName="1.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.com.cabramacho.naestrada" android:versionCode="3" android:versionName="1.2">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35"/>
   <application android:label="Cabra Macho na Estrada" android:icon="@drawable/cabra" android:allowBackup="false" android:hardwareAccelerated="true" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
     <activity android:name=".RaceActivity" android:screenOrientation="sensorLandscape" android:exported="true" android:configChanges="keyboardHidden|orientation|screenSize">
@@ -6,4 +6,5 @@
     </activity>
   </application>
 </manifest>
+
 
