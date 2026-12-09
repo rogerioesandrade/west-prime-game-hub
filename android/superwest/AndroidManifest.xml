@@ -1,8 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="br.com.westprime.superwest" android:versionCode="1" android:versionName="2.17.1">
+    package="br.com.westprime.superwest" android:versionCode="2" android:versionName="2.17.1.1">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <application android:label="Super West" android:icon="@mipmap/west_prime"
+    <application android:label="Super West" android:icon="@mipmap/super_west"
         android:hardwareAccelerated="true" android:usesCleartextTraffic="false"
         android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
         <activity android:name=".SuperWestActivity" android:exported="true"

@@ -7,7 +7,7 @@ import sys
 import zipfile
 
 root = Path(__file__).resolve().parents[2]
-archive, assets = map(Path, sys.argv[1:])
+archive, assets = map(Path, sys.argv[1:3])
 release = json.loads((root / "game-release-super-west.json").read_text(encoding="utf-8"))
 if hashlib.sha256(archive.read_bytes()).hexdigest() != release["sha256"]:
     raise ValueError("O pacote não corresponde à versão aprovada.")
@@ -61,3 +61,20 @@ if (navigator.onLine) {
   };
 }
 """)
+
+# The Android shell promotes a download only after Unity has opened the game.
+edit("driver.js", "save();enable();", "save();enable();fetch('./runtime-ready'+location.search).catch(()=>{});")
+edit("driver.js", "function fail(msg){", "function fail(msg){fetch('./runtime-failed'+location.search).catch(()=>{});")
+if len(sys.argv) == 4:
+    feed = Path(sys.argv[3])
+    feed.mkdir(parents=True, exist_ok=True)
+    bundle = feed / "mobile.zip"
+    with zipfile.ZipFile(bundle, "w") as z:
+        for path in sorted(assets.rglob("*")):
+            if path.is_file() and path.name != "bundled-id":
+                info = zipfile.ZipInfo(path.relative_to(assets).as_posix())
+                z.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+    digest = hashlib.sha256(bundle.read_bytes()).hexdigest()
+    bundle.replace(feed / (digest + ".zip"))
+    (feed / "current.txt").write_text(digest + "\n", encoding="ascii")
+    (assets / "bundled-id").write_text(digest, encoding="ascii")
