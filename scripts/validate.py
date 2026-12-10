@@ -69,3 +69,9 @@ assert 'OpenGLES3' in variants and '.gz"' not in variants
 for name in re.findall(r'"(Build/[^"]+)"', variants):
     assert (west_game / name).is_file(), name
 print('PASS: entrada e arquivos WebGL 2 do Super West.')
+
+race = DIST / 'testes/cabra-macho/index.html'
+race_feed = DIST / 'android-updates/cabra'
+race_id = hashlib.sha256(race.read_bytes()).hexdigest()
+assert (race_feed / 'current.txt').read_text('ascii').strip() == race_id
+assert (race_feed / (race_id + '.html')).read_bytes() == race.read_bytes()

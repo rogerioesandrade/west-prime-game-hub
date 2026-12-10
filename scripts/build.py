@@ -78,6 +78,13 @@ def build(package, compact_package, super_west_package, previous_package, archiv
     # The approved HUB wrapper adds the local demonstration runtime and exit copy.
     # Unity binary files are copied unchanged from the approved release.
     shutil.copytree(ROOT / 'public', dist, dirs_exist_ok=True)
+    # Derive the Android update from exactly the HTML being published to the HUB.
+    race = dist / 'testes/cabra-macho/index.html'
+    feed = dist / 'android-updates/cabra'
+    feed.mkdir(parents=True, exist_ok=True)
+    race_id = sha256(race)
+    shutil.copyfile(race, feed / (race_id + '.html'))
+    (feed / 'current.txt').write_text(race_id + '\n', encoding='ascii')
     for info in manifest['files']:
         if '/Build/' in info['path'] and sha256(game / info['path']) != info['sha256']:
             raise ValueError('Um binário Unity foi alterado: ' + info['path'])
