@@ -69,7 +69,7 @@ public final class RaceActivity extends Activity {
         if (game != null) game.onResume();
     }
     @Override public void onBackPressed() {
-        game.evaluateJavascript("(function(){if(typeof run!=='undefined' && run){if(run.status==='racing')pause();else if(run.status==='paused')leave();return true}if(!document.getElementById('picker').hidden){home();return true}return false})()", new android.webkit.ValueCallback<String>() { public void onReceiveValue(String value) {
+        game.evaluateJavascript("(function(){if(typeof run!=='undefined' && run){if(run.status==='racing')pause();else if(run.status==='paused')leave();return true}if(!document.getElementById('picker').hidden){document.getElementById('back').click();return true}return false})()", new android.webkit.ValueCallback<String>() { public void onReceiveValue(String value) {
             if (!"true".equals(value)) finish(); }
         });
     }
