@@ -1,12 +1,15 @@
 // Loaded after the SCORM arcade UI when a public leaderboard endpoint is configured.
 function enableSharedRanking(endpoint, publishableKey = '') {
+  if (publishableKey && new URL(endpoint).pathname.endsWith('/super_west_ranking')) {
+    endpoint = new URL('super_west_ranking_v3', endpoint).href;
+  }
   const form = document.getElementById('entry-form');
   const field = document.getElementById('arcade-name');
   const status = document.getElementById('rank-status');
   const empty = document.getElementById('empty-leaders');
   if (publishableKey && typeof loadFullBoard !== 'undefined') {
     loadFullBoard = async () => {
-      const url = new URL('super_west_full_ranking', endpoint);
+      const url = new URL('super_west_full_ranking_v3', endpoint);
       const response = await fetch(url, {method:'POST',headers:{apikey:publishableKey,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
       if (!response.ok) throw new Error('Ranking indisponível');
       return bestScores(await response.json());
@@ -17,7 +20,7 @@ function enableSharedRanking(endpoint, publishableKey = '') {
   let getting = false;
   let received = false;
   entries = [];
-  document.getElementById('rank-title').textContent = 'Ranking geral';
+  document.getElementById('rank-title').textContent = 'Ranking geral · 3.0';
   showRows(document.getElementById('leaders'), 10);
   empty.hidden = false;
   empty.textContent = 'Carregando recordes…';
