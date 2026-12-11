@@ -1,24 +1,24 @@
 {
-  "version": "3.5.0",
-  "tag": "super-west-v3.5.0",
+  "version": "3.6.0",
+  "tag": "super-west-v3.6.0",
   "asset": "SuperWest-Unity-WebGL-SCORM12.zip",
-  "bytes": 29041457,
-  "sha256": "f6512bad5aaa1cc55e029de59fa6f34d659a2945c30b1a6328ce9d0f6c5cc296",
+  "bytes": 29143869,
+  "sha256": "3994e9fba85c1f60606377e1442273759e4e61f73fae3193971430b70ace8bb3",
   "files": [
     {
       "path": "arcade.css",
-      "bytes": 7010,
-      "sha256": "a43ee03cda061eacd270ac45a9b5b4c0ae51b31424120bb888ebdd9f6f3faedb"
+      "bytes": 9554,
+      "sha256": "dae6fdbdf64b862b01729f3b35237ceb78f8352dcb696936d1ffd4f70b966122"
     },
     {
       "path": "arcade.js",
-      "bytes": 7859,
-      "sha256": "d138d0212f7b6c388d9c9b33eeae274d81b5cd02492c700bd1785dce0d48765a"
+      "bytes": 7936,
+      "sha256": "b96291ac62162617b2c8695bc55967bf9e1543883ec957c2074c90e3fe3da5ea"
     },
     {
       "path": "audio.js",
-      "bytes": 3057,
-      "sha256": "d6878db59d0eb7d5ef9f2b40aace668c4e6178d375c6af7ce9670d760c2f2c6b"
+      "bytes": 3064,
+      "sha256": "eaf8bd1e6b8837d11e9109d704774628ca33df7b359236cacc5a40a2c0ed6e4d"
     },
     {
       "path": "Creditos-bandeiras.txt",
@@ -27,8 +27,8 @@
     },
     {
       "path": "driver.js",
-      "bytes": 13574,
-      "sha256": "9277460804190282fe7cf184c0a072cb49d6013cd5369596ae77fd4bab75a79d"
+      "bytes": 13721,
+      "sha256": "81009ba975f6824bc400ad83c94cb88712062b8993346e54de1ac77155813b87"
     },
     {
       "path": "fullscreen.js",
@@ -36,9 +36,34 @@
       "sha256": "b8e31f69b316e3c605cc98919e4e3eaf6ab9b90c046df12380935c1de815a99e"
     },
     {
+      "path": "guide-epi.webp",
+      "bytes": 3496,
+      "sha256": "972282f9fdd9e6c1a1eec8d9759bc76f15675c56bfadff1a24f613df554d30c6"
+    },
+    {
+      "path": "guide-fox.webp",
+      "bytes": 18022,
+      "sha256": "a8bccfc95781659fc2001fa767b901a251808e05e7eefc2d1493916ceab39ccb"
+    },
+    {
+      "path": "guide-robot.webp",
+      "bytes": 15258,
+      "sha256": "646315c40af8ee528afb899e13ced49c08b2abbf725081d008fd3cee28c3d346"
+    },
+    {
+      "path": "guide-trap.webp",
+      "bytes": 35586,
+      "sha256": "8a2e35fba99a4721b7ae7d08d30bf079b512ebfb42232905bee4a9c025962421"
+    },
+    {
+      "path": "guide-west.webp",
+      "bytes": 25524,
+      "sha256": "4a103fe859b3e102a870e160447c26c3c13ae213f6651b4626743bde9ba8c1a9"
+    },
+    {
       "path": "index.html",
-      "bytes": 11843,
-      "sha256": "5108a99e3fdf853a70c62eabb1efea930020949ff873e28aada7d7ef5801ee36"
+      "bytes": 12403,
+      "sha256": "c94d5077ae2778a79bb87f040e19b14d585e54a1b1ed8a560be94eb1699bad6f"
     },
     {
       "path": "power0.png",
@@ -64,6 +89,11 @@
       "path": "swipe.png",
       "bytes": 15190,
       "sha256": "a1685211428642ea86dd4ee08f7244bb5fd382a9b6645310e073004e88b9d1e2"
+    },
+    {
+      "path": "tutorial.js",
+      "bytes": 7328,
+      "sha256": "4e590c8f4046f3397c74b69263b00dcc2195f9e5e478a7df86b01378f772001a"
     },
     {
       "path": "Build/Desktop.loader.js",
@@ -97,8 +127,8 @@
     },
     {
       "path": "imsmanifest.xml",
-      "bytes": 1230,
-      "sha256": "a26b4ed1925fece00ac62924e1957b8e9bb099662120772fb6ddae74dbf70219"
+      "bytes": 1411,
+      "sha256": "aa3bfb78f15e6bd0fc598da4caa3a9238d8711ea2f4890db967b0b25dcfd7dff"
     }
   ]
 }
