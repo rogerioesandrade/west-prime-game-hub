@@ -36,30 +36,14 @@ for file in DIST.rglob('*.html'):
 for file in DIST.rglob('*.css'):
     for value in re.findall(r'url\([\s\'"]*([^\)\'"\s]+)', file.read_text(encoding='utf-8')):
         check_link(file, value)
-for file in [DIST / 'player.mjs', DIST / 'index.html', DIST / 'jogar/nr13/index.html']:
+for file in [DIST / 'index.html', DIST / 'jogar/super-west/index.html']:
     content = file.read_text(encoding='utf-8')
     for forbidden in ['/api/', 'chatgpt.site', 'westplay-', 'NR13_UPLOAD_KEY', 'OAI-Sites-Authorization']:
         assert forbidden not in content, (file, forbidden)
-assert json.loads((DIST / 'nr13-ready.json').read_text())['ready'] is True
-manifest = json.loads((ROOT / 'game-release.json').read_text(encoding='utf-8'))
-game = DIST / 'scorm/nr13' / ('v' + manifest['version'])
-for info in manifest['files']:
-    if '/Build/' in info['path']:
-        target = game / info['path']
-        assert target.is_file(), f'Binário ausente no endereço usado pelo player: {target}'
-        with target.open('rb') as stream:
-            assert hashlib.file_digest(stream, 'sha256').hexdigest() == info['sha256'], target
 assert (DIST / '.nojekyll').exists()
-print('PASS: links, caminhos relativos, recursos e independência da hospedagem anterior.')
-
-compact=json.loads((ROOT/'game-release-compact.json').read_text(encoding='utf-8'))
-assert json.loads((DIST/'nr13-compacto-ready.json').read_text())['ready']
-for info in compact['files']:
-    target=DIST/'scorm/nr13-compacto'/('v'+compact['version'])/info['path']
-    assert target.stat().st_size==info['bytes']
-    with target.open('rb') as stream: assert hashlib.file_digest(stream,'sha256').hexdigest()==info['sha256']
-assert (DIST/'jogar/nr13-compacto/index.html').exists()
-print('PASS: segunda versão compacta e integridade de todos os seus arquivos.')
+for directory, allowed in [('scorm', {'super-west'}), ('jogar', {'super-west'}), ('testes', {'cabra-macho'})]:
+    assert {path.name for path in (DIST / directory).iterdir()} == allowed, directory
+print('PASS: apenas Super West e Cabra Macho no diretório publicado.')
 
 west = json.loads((ROOT / 'game-release-super-west.json').read_text(encoding='utf-8'))
 west_game = DIST / 'scorm/super-west' / ('v' + west['version'])

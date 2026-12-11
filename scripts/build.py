@@ -53,31 +53,11 @@ def unpack_super_west(package, dist, manifest_name):
                 raise ValueError('Arquivo Unity inválido: ' + name)
     return game
 
-def build(package, compact_package, super_west_package, last_live_package):
-    manifest = json.loads((ROOT / 'game-release.json').read_text(encoding='utf-8'))
-    package = package.resolve()
-    if package.stat().st_size != manifest['bytes'] or sha256(package) != manifest['sha256']:
-        raise ValueError('O pacote NR-13 não corresponde à versão aprovada.')
+def build(super_west_package, last_live_package):
     dist = ROOT / 'dist'
     if dist.exists():
         raise ValueError('A pasta dist já existe. Mova a versão anterior antes de reconstruir.')
-    with zipfile.ZipFile(package) as archive:
-        verify_archive(archive, manifest)
-        game = dist / 'scorm/nr13' / ('v' + manifest['version'])
-        game.mkdir(parents=True)
-        archive.extractall(game)
-    compact = json.loads((ROOT / 'game-release-compact.json').read_text(encoding='utf-8'))
-    if compact_package.stat().st_size != compact['bytes'] or sha256(compact_package) != compact['sha256']:
-        raise ValueError('Pacote compacto divergente.')
-    with zipfile.ZipFile(compact_package) as archive:
-        verify_archive(archive, compact)
-        compact_game = dist / 'scorm/nr13-compacto' / ('v' + compact['version'])
-        compact_game.mkdir(parents=True)
-        archive.extractall(compact_game)
-    (dist / 'nr13-compacto-ready.json').write_text(json.dumps({'ready': True, 'version': compact['version'], 'sha256': compact['sha256']}) + '\n', encoding='utf-8')
-    # The approved HUB wrapper adds the local demonstration runtime and exit copy.
-    # Unity binary files are copied unchanged from the approved release.
-    shutil.copytree(ROOT / 'public', dist, dirs_exist_ok=True)
+    shutil.copytree(ROOT / 'public', dist, ignore=shutil.ignore_patterns('camera'))
     # Derive the Android update from exactly the HTML being published to the HUB.
     race = dist / 'testes/cabra-macho/index.html'
     feed = dist / 'android-updates/cabra'
@@ -85,12 +65,6 @@ def build(package, compact_package, super_west_package, last_live_package):
     race_id = sha256(race)
     shutil.copyfile(race, feed / (race_id + '.html'))
     (feed / 'current.txt').write_text(race_id + '\n', encoding='ascii')
-    for info in manifest['files']:
-        if '/Build/' in info['path'] and sha256(game / info['path']) != info['sha256']:
-            raise ValueError('Um binário Unity foi alterado: ' + info['path'])
-    (dist / 'nr13-ready.json').write_text(json.dumps({
-        'ready': True, 'version': manifest['version'], 'sha256': manifest['sha256']
-    }) + '\n', encoding='utf-8')
     current = unpack_super_west(super_west_package, dist, 'game-release-super-west.json')
     unpack_super_west(last_live_package, dist, "game-release-super-west-last-live.json")
     # Bookmarks to retired releases open the current player. Their complete
@@ -132,13 +106,11 @@ def build(package, compact_package, super_west_package, last_live_package):
     if total >= 1_000_000_000:
         raise ValueError('O site excede o orçamento de 1 GB para GitHub Pages.')
     print(json.dumps({'ready': True, 'files': len(all_files), 'bytes': total,
-                      'version': manifest['version'], 'dist': str(dist)}, indent=2))
+                      'version': current.name, 'dist': str(dist)}, indent=2))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--game-zip', required=True, type=Path)
-    parser.add_argument('--compact-zip', required=True, type=Path)
     parser.add_argument('--super-west-zip', required=True, type=Path)
     parser.add_argument('--last-live-zip', required=True, type=Path)
     args = parser.parse_args()
-    build(args.game_zip, args.compact_zip, args.super_west_zip, args.last_live_zip)
+    build(args.super_west_zip, args.last_live_zip)

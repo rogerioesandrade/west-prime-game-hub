@@ -1,62 +1,22 @@
-# West Group GAME HUB
+# West Prime Game HUB
 
-Duas publicações de demonstração para teste e aprovação: **NR13 — PC + Smartphone (2.0.0)** e **NR13 — PC + Smartphone Compacto (2.1.1)**. Cada jogo tem seis missões e dois perfis WebGL no seu pacote SCORM 1.2.
+O catálogo reúne Super West — Patrulha dos EPIs e Cabra Macho na Estrada.
 
-Site: https://rogerioesandrade.github.io/west-prime-game-hub/
+[Catálogo público](https://rogerioesandrade.github.io/west-prime-game-hub/)
 
-## Perfis
+## Publicação e prévia local
 
-- **Computador:** texturas e sombras de maior qualidade, teclado e mouse.
-- **Smartphone:** texturas compactadas, sombras reduzidas, controles de toque e uso em paisagem. A interface mantém resolução própria para preservar a nitidez dos textos.
+O workflow de Pages monta o site a partir de `public/`, confere os pacotes de Super West com seus manifestos e gera os arquivos de atualização Android. O Cabra Macho está em `public/testes/cabra-macho/`. Os pacotes históricos do NR-13 estão nas GitHub Releases.
 
-O navegador baixa somente o perfil escolhido. Ambos preservam quatro pesos de deformação do personagem. A cena aprovada foi mantida; a exportação foi feita em uma cópia isolada do projeto.
-
-## Organização e publicação
-
-- public/: HUB, apresentação e player com progresso local.
-- game-release.json: versão, tamanho e SHA-256 do pacote e de cada arquivo.
-- scripts/build.py: verifica o ZIP e monta o site em dist.
-- scripts/validate.py: verifica links e integridade da saída.
-- .github/workflows/pages.yml: publicação automática a partir de main.
-
-O pacote compilado fica na GitHub Release **nr13-galpao-v2.0.0**, como pré-lançamento para aprovação, com o arquivo **WG_NR13_GALPAO_SCORM12_PC_SMARTPHONE_v2.0.0.zip**. Não contém o projeto Unity nem os ativos fontes. A versão anterior permanece em sua release histórica.
-
-Para atualizar: publicar primeiro o ZIP na release, atualizar o manifesto e enviar as alterações para main. A automação baixa o pacote, verifica os hashes, monta e publica no GitHub Pages. Não colocar ZIPs ou dist no histórico Git.
-
-## Prévia local
-
-    python scripts/build.py --game-zip /caminho/WG_NR13_GALPAO_SCORM12_PC_SMARTPHONE_v2.0.0.zip --compact-zip /caminho/WG_NR13_COMPACTO_SCORM12_PC_SMARTPHONE_v2.1.1.zip --super-west-zip /caminho/SuperWest-Unity-WebGL-SCORM12.zip
+    python scripts/build.py --super-west-zip caminho/atual.zip --last-live-zip caminho/anterior.zip
     python scripts/validate.py
     python -m http.server 8080 --directory dist
-
-Abrir http://localhost:8080/. A montagem recusa substituir uma pasta dist existente.
-
-## SCORM e validação
-
-O ZIP pode ser importado como SCORM 1.2. Registra progresso, tempo, decisões da emergência e conclusão após a chegada ao ponto de encontro e confirmação da leitura final. A retomada preserva equipamentos, posição e etapa; a emergência reinicia suas decisões ao retomar.
-
-No HUB, o registro é local ao navegador; não envia notas para um LMS. A chave de progresso da versão 2.0.0 é independente da sequência antiga. Não há migração automática de progresso entre origens ou versões.
-
-Foram conferidos compilação, execução WebGL, caminhada, equipamentos, retomada no PC, toque e orientação em emulação móvel e protocolo SCORM com API de teste. A aprovação ainda exige percorrer as missões em smartphone físico e validar o pacote no LMS de destino. Não há desempenho medido em aparelho físico.
 
 ## Direitos e hospedagem
 
 Os créditos e avisos aplicáveis acompanham o pacote e o menu Sobre. A publicação compilada não concede licença de redistribuição dos ativos de terceiros.
 
 O site é público e destinado a demonstração, sem pagamentos ou autenticação de alunos. Monitorar armazenamento e tráfego antes de ampliar a distribuição. Referência: [limites do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
-
-## Versão compacta
-
-A versão 2.0.0 permanece intacta em jogar/nr13/. A compacta abre em jogar/nr13-compacto/, com progresso independente, manifesto game-release-compact.json e release nr13-compacto-v2.1.1. A publicação do Pages baixa e verifica os dois pacotes; nenhuma versão substitui a outra.
-
-Na compacta, texturas de cenário têm limites próprios por perfil; placas, manômetros, menus e logotipos são protegidos. O mapa de acabamento da pele é reduzido e comprimido a partir do original. Malhas estáticas usam compressão de armazenamento, sem alteração de topologia, rig ou posicionamento. Recursos exclusivos do editor ficam fora do pacote. O personagem mantém quatro pesos por vértice. Todos os canais de material utilizados permanecem presentes.
-
-A cena original e os binários da versão atual não foram alterados. A avaliação de carregamento é feita com navegador novo e rede simulada; não equivale a medição em smartphone físico.
-
-Na versão compacta, Andar rápido fica à direita; Interagir fica ao lado do controle de caminhada. O botão móvel Pular foi removido e o eixo vertical do toque foi corrigido. Toque alterna a caminhada rápida; segurar mantém o sprint.
-
-### Revisão 2.1.1
-Captura do mouse no PC com recuperação por clique após perda de foco; lente dos instrumentos com mistura alfa coerente; ronda com trajetos encurtados após verificar piso e passagem; orientação ao passar pelas setas; pulsos nas bordas dos comandos de progresso. Textos não recebem escala animada. O progresso compacto mantém a chave da 2.1.0 para permitir retomada, sem apagar a sessão anterior.
 
 ## Super West · Patrulha dos EPIs
 
