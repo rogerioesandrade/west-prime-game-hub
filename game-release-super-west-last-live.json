@@ -1,0 +1,104 @@
+{
+  "version": "3.4.0",
+  "tag": "super-west-v3.4.0",
+  "asset": "SuperWest-Unity-WebGL-SCORM12.zip",
+  "bytes": 29040949,
+  "sha256": "608ebfc16941956ab519304e28a7baea8ddabca0c610c34281ecadf0f93d19d0",
+  "files": [
+    {
+      "path": "arcade.css",
+      "bytes": 6459,
+      "sha256": "5b60e130ed7da0d5913b513f3e35f92c892e7af39861a2209eeed4b0ea267a0b"
+    },
+    {
+      "path": "arcade.js",
+      "bytes": 6816,
+      "sha256": "8190c3f96c4437282c4f80bfad9288a41fd238b6b75b044a375eac6fd3b8eeeb"
+    },
+    {
+      "path": "audio.js",
+      "bytes": 3057,
+      "sha256": "d6878db59d0eb7d5ef9f2b40aace668c4e6178d375c6af7ce9670d760c2f2c6b"
+    },
+    {
+      "path": "Creditos-bandeiras.txt",
+      "bytes": 623,
+      "sha256": "04d895a1316f0ba3cc999149ccbb8dfc71aa55888a21bf4884a7efb17dea9a2e"
+    },
+    {
+      "path": "driver.js",
+      "bytes": 13574,
+      "sha256": "828fb9383972320cdc7581d3093fe185a745ac377a57c71c9a20217438907d77"
+    },
+    {
+      "path": "fullscreen.js",
+      "bytes": 1559,
+      "sha256": "b8e31f69b316e3c605cc98919e4e3eaf6ab9b90c046df12380935c1de815a99e"
+    },
+    {
+      "path": "index.html",
+      "bytes": 11605,
+      "sha256": "83ff04e30b73dbddb3e38778468a3470b8532367d3b01b9ca46379369830e87e"
+    },
+    {
+      "path": "power0.png",
+      "bytes": 2695,
+      "sha256": "92db5f033d2173777e4a567a9e41a45f19ed588fd3a3976b4332359de5d360b7"
+    },
+    {
+      "path": "power1.png",
+      "bytes": 6869,
+      "sha256": "477f0c9b08eb2b7bdfa4d26e9f817ba73c96daeff89fc8111c5e36e286dc6ba8"
+    },
+    {
+      "path": "power2.png",
+      "bytes": 6692,
+      "sha256": "341690036eba9a6330bb6adb5da055c37d0da013b9601acb840ba274bbd979cf"
+    },
+    {
+      "path": "power3.png",
+      "bytes": 7919,
+      "sha256": "af06cc5166d2d6f4e54a90546a811f8b004d78b21527c140008289a076c74bea"
+    },
+    {
+      "path": "swipe.png",
+      "bytes": 15190,
+      "sha256": "a1685211428642ea86dd4ee08f7244bb5fd382a9b6645310e073004e88b9d1e2"
+    },
+    {
+      "path": "Build/Desktop.loader.js",
+      "bytes": 27914,
+      "sha256": "d3876c4fa6ecd3e25465b75cdaa4252905fac450405934ed329cf3112850b495"
+    },
+    {
+      "path": "Build/Desktop.data.gz",
+      "bytes": 16396616,
+      "sha256": "815d0f79926a387734c96d2d5d8c97134195927b5cd92f83252f656f3b0135a3"
+    },
+    {
+      "path": "Build/Desktop.framework.js.gz",
+      "bytes": 62241,
+      "sha256": "8742d9b5a9d17b571afd2fff49f1c2223f55280e6c8f5ade6447dcd8c6a21e15"
+    },
+    {
+      "path": "Build/Desktop.wasm.gz",
+      "bytes": 4001795,
+      "sha256": "67c437c919607bbc4bc9cd797b1ed2045121d6ed9c80aba121572e536560cf55"
+    },
+    {
+      "path": "Build/Mobile.data.gz",
+      "bytes": 8511959,
+      "sha256": "ce8f5e1e6b69cc5fa1ae3ed598d4e7c8d3201e09d2594d6327c8cdcbc1a68bee"
+    },
+    {
+      "path": "variants.js",
+      "bytes": 430,
+      "sha256": "d6289348febdf28f600e5f430c15ee5eddb28724c0f1ddf520249ff80ba4b753"
+    },
+    {
+      "path": "imsmanifest.xml",
+      "bytes": 1230,
+      "sha256": "a26b4ed1925fece00ac62924e1957b8e9bb099662120772fb6ddae74dbf70219"
+    }
+  ]
+}

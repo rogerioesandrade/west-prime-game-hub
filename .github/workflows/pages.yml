@@ -37,19 +37,8 @@ jobs:
           tag=$(python -c "import json; print(json.load(open('game-release-super-west.json'))['tag'])")
           asset=$(python -c "import json; print(json.load(open('game-release-super-west.json'))['asset'])")
           gh release download "$tag" --pattern "$asset" --dir .cache
-          tag=$(python -c "import json; print(json.load(open('game-release-super-west-previous.json'))['tag'])")
-          asset=$(python -c "import json; print(json.load(open('game-release-super-west-previous.json'))['asset'])")
-          gh release download "$tag" --pattern "$asset" --dir .cache/previous
-          gh release download super-west-v2.10.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.10
-          gh release download super-west-v2.11.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.11
-          gh release download super-west-v2.12.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.12
-          gh release download super-west-v2.12.1 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.12.1
-          gh release download super-west-v2.13.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.13.0
-          gh release download super-west-v2.14.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.14.0
-          gh release download super-west-v2.15.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.15
-          gh release download super-west-v2.16.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.16
-          gh release download super-west-v2.17.0 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.17
-          gh release download super-west-v2.17.1 --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/2.17.1
+          tag=$(python -c "import json; print(json.load(open('game-release-super-west-last-live.json'))['tag'])")
+          gh release download "$tag" --pattern SuperWest-Unity-WebGL-SCORM12.zip --dir .cache/last-live
       - name: Montar e validar o site
         env:
           SUPER_WEST_PUBLISHABLE_KEY: ${{ vars.SUPER_WEST_PUBLISHABLE_KEY }}
@@ -57,7 +46,7 @@ jobs:
         run: |
           asset=$(python -c "import json; print(json.load(open('game-release.json'))['asset'])")
           compact=$(python -c "import json; print(json.load(open('game-release-compact.json'))['asset'])")
-          python scripts/build.py --game-zip ".cache/$asset" --compact-zip ".cache/$compact" --super-west-zip ".cache/SuperWest-Unity-WebGL-SCORM12.zip" --previous-super-west-zip ".cache/previous/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-210.json ".cache/2.10/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-211.json ".cache/2.11/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-212.json ".cache/2.12/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-2121.json ".cache/2.12.1/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-213.json ".cache/2.13.0/SuperWest-Unity-WebGL-SCORM12.zip" --archived-super-west game-release-super-west-214.json ".cache/2.14.0/SuperWest-Unity-WebGL-SCORM12.zip"
+          python scripts/build.py --game-zip ".cache/$asset" --compact-zip ".cache/$compact" --super-west-zip ".cache/SuperWest-Unity-WebGL-SCORM12.zip" --last-live-zip ".cache/last-live/SuperWest-Unity-WebGL-SCORM12.zip"
           python android/superwest/prepare.py ".cache/SuperWest-Unity-WebGL-SCORM12.zip" .cache/android-assets dist/android-updates/v1
           python scripts/validate.py
       - uses: actions/upload-pages-artifact@v4
@@ -76,9 +65,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
       - name: Publicar
         id: deployment
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/deploy-pages.mjs
+        uses: actions/deploy-pages@v4
