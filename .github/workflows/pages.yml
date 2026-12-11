@@ -49,6 +49,7 @@ jobs:
           python scripts/build.py --game-zip ".cache/$asset" --compact-zip ".cache/$compact" --super-west-zip ".cache/SuperWest-Unity-WebGL-SCORM12.zip" --last-live-zip ".cache/last-live/SuperWest-Unity-WebGL-SCORM12.zip"
           python android/superwest/prepare.py ".cache/SuperWest-Unity-WebGL-SCORM12.zip" .cache/android-assets dist/android-updates/v1
           python scripts/validate.py
+          python scripts/prepare-pages-data.py dist
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
