@@ -1,16 +1,22 @@
 // Loaded after the SCORM arcade UI when a public leaderboard endpoint is configured.
 function enableSharedRanking(endpoint, publishableKey = '') {
   if (publishableKey && new URL(endpoint).pathname.endsWith('/super_west_ranking')) {
-    endpoint = new URL('super_west_ranking_v3', endpoint).href;
+    endpoint = new URL('super_west_board_34', endpoint).href;
   }
   sharedBoard=true;
+  const rpcHeaders={apikey:publishableKey,'Content-Type':'application/json'};
+  startVerifiedRun=async()=>{
+    const response=await fetch(new URL('super_west_start_34',endpoint),{method:'POST',headers:rpcHeaders,body:'{}',cache:'no-store'});
+    if(!response.ok)throw Error('Não foi possível abrir a partida no ranking.');
+    return response.json();
+  };
   const form = document.getElementById('entry-form');
   const field = document.getElementById('arcade-name');
   const status = document.getElementById('rank-status');
   const empty = document.getElementById('empty-leaders');
   if (publishableKey && typeof loadFullBoard !== 'undefined') {
     loadFullBoard = async () => {
-      const url = new URL('super_west_full_ranking_v3', endpoint);
+      const url = new URL('super_west_full_34', endpoint);
       const response = await fetch(url, {method:'POST',headers:{apikey:publishableKey,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
       if (!response.ok) throw new Error('Ranking indisponível');
       return bestScores(await response.json());
@@ -21,17 +27,17 @@ function enableSharedRanking(endpoint, publishableKey = '') {
   let getting = false;
   let received = false;
   entries = [];
-  document.getElementById('rank-title').textContent = 'Ranking geral · 3.0';
+  document.getElementById('rank-title').textContent = 'Ranking geral · 3.4';
   showRows(document.getElementById('leaders'), 10);
   empty.hidden = false;
   empty.textContent = 'Carregando recordes…';
 
-  async function update(options = {}) {
+  async function update(options = {},url=endpoint) {
     const version = ++revision;
     if (publishableKey) {
       options = {method:'POST', body:'{}', ...options, headers:{'Content-Type':'application/json',apikey:publishableKey}};
     }
-    const response = await fetch(endpoint, {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(10000), ...options});
+    const response = await fetch(url, {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(10000), ...options});
     if (!response.ok) throw new Error('Ranking indisponível');
     const rows = await response.json();
     if (!Array.isArray(rows)) throw new Error('Resposta inválida');
@@ -63,13 +69,17 @@ function enableSharedRanking(endpoint, publishableKey = '') {
     const name = nameKey(field.value);
     if (mode!=='ranked' || saving || submitted) return;
     if (!name) { field.setCustomValidity('Digite seu nome.'); field.reportValidity(); return; }
+    if(!runToken){
+      status.textContent='Esta partida não tem registro de início online. Inicie uma nova ranqueada com internet para disputar o ranking.';
+      const back=document.getElementById('rank-return');back.hidden=false;return;
+    }
     saving = true;
     const button = form.querySelector('button');
     button.disabled = true;
     status.textContent = 'Registrando placar…';
     try {
       await update({method:'POST', headers:{'Content-Type':'application/json'},
-                    body:JSON.stringify({name,score:String(progress.points || 0)})});
+                    body:JSON.stringify({player_name:name,ticket:runToken,events:progress.history||''})},new URL('super_west_finish_34',endpoint));
     } catch {
       status.textContent = 'Não foi possível enviar. Confira a conexão e tente novamente.';
       saving = false;
