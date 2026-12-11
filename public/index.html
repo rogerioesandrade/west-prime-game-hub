@@ -11,13 +11,13 @@
   <title>West Prime Game HUB | Simuladores West Group</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=4">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./style.css?v=10">
+  <link rel="stylesheet" href="./style.css?v=11">
 </head>
 <body>
   <a class="skip" href="#principal">Ir para o conteúdo</a>
   <header class="header">
     <a class="brand" href="#inicio" aria-label="West Prime Game HUB — início">
-      <span class="brand-symbol"><img src="./west-prime-transparent.png" alt="" width="2160" height="728"></span><span class="brand-wordmark">WEST <b>PRIME</b><small>Uma experiência West Group</small></span>
+      <span class="brand-symbol"><img src="./west-prime-transparent.png" alt="" width="2160" height="728"></span><span class="brand-wordmark">WEST <b>PRIME</b></span>
     </a>
     <nav aria-label="Navegação principal"><a class="nav-active" href="#simuladores">Simuladores</a><button class="nav-help" data-help>Como jogar <span aria-hidden="true">↗</span></button></nav>
     <label class="theme-picker">Tema <select id="hub-theme"><option value="system">Sistema</option><option value="original">Original</option><option value="light">Claro</option><option value="dark">Dark</option></select></label>
@@ -25,7 +25,9 @@
   </header>
   <main id="principal">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-brand" aria-hidden="true">
+        <span class="hero-goggles"></span><span class="hero-signature"></span>
+      </div>
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-content">
         <p class="eyebrow"><span class="live-dot"></span> WEST PRIME GAME HUB</p>
@@ -36,7 +38,7 @@
       </div>
       <div class="hero-bottom"><span>SIMULAÇÃO. PRÁTICA. DECISÃO.</span><span>DESÇA PARA EXPLORAR <b aria-hidden="true">↓</b></span></div>
     </section>
-    <section class="library section-wrap" id="simuladores" aria-labelledby="library-title">
+    <section class="library section-wrap" id="simuladores" tabindex="-1" aria-labelledby="library-title">
       <div class="section-heading"><div><p class="eyebrow">ESCOLHA SUA EXPERIÊNCIA</p><h2 id="library-title">Catálogo de jogos e simuladores<span>.</span></h2></div><span class="count"><i></i> 1 disponível</span></div>
       
       <article class="simulator" id="super-west">
@@ -55,7 +57,7 @@
     </section>
   </main>
   <footer class="footer"><a class="footer-brand" href="#inicio">WEST <b>PRIME</b> <span>GAME HUB</span></a><p>Simuladores interativos · West Group</p><a href="#inicio">Voltar ao topo ↑</a></footer>
-  <dialog id="help-dialog" aria-labelledby="help-title"><button class="dialog-close" aria-label="Fechar instruções">×</button><p class="eyebrow">ANTES DE DAR O PLAY</p><h2 id="help-title">Controles do Super West.</h2><p class="dialog-lead">No computador, use ↑ e ↓ ou W e S, ou clique e arraste com o mouse. No celular ou tablet, gire a tela para a horizontal e deslize para cima ou para baixo para guiar o Super West. Colete EPIs e conquiste certificados West Group.</p><a class="button gold play-link" href="./jogar/super-west/">Entendi, vamos jogar <span aria-hidden="true">↗</span><span class="sr-only"></span></a></dialog>
-  <script src="./app.js" defer></script>
+  <dialog id="help-dialog" aria-labelledby="help-title"><button class="dialog-close" aria-label="Fechar instruções">×</button><p class="eyebrow">ANTES DE DAR O PLAY</p><h2 id="help-title">Controles do Super West.</h2><p class="dialog-lead">No computador, use ↑ e ↓ ou W e S, ou clique e arraste com o mouse. No celular ou tablet, gire a tela para a horizontal e deslize para cima ou para baixo para guiar o Super West. Colete EPIs e conquiste certificados West Group.</p><a class="button gold play-link" href="#simuladores">Entendi, vamos jogar <span aria-hidden="true">↗</span><span class="sr-only"></span></a></dialog>
+  <script src="./app.js?v=2" defer></script>
 </body>
 </html>

@@ -67,16 +67,34 @@ body,.header {background:rgb(var(--page));color:var(--ink)}
   .nav-help {padding:5px 0}
 }
 
-.hero .hero-photo {
-  inset:0 0 0 35%;
-  background: url('./west-prime-transparent.png') no-repeat 70% center / min(85%,850px) auto;
-  opacity:.24;
-}
 .card-actions .apk-download {border:1px solid var(--edge);color:var(--ink)}
 .card-actions .apk-download:hover {border-color:var(--accent);color:var(--accent)}
 .card-actions {margin-top:16px;flex-wrap:wrap}
-@media(max-width:760px) {
-  .hero .hero-photo {inset:0;background-position:center 8%;background-size:80% auto}
-}
+
 
 .test-area{padding-block:1.25rem 2.5rem}.test-area details{border-block:1px solid currentColor;padding-block:1rem}.test-area summary{cursor:pointer;font-weight:700}.test-game{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 0 .25rem}.test-game h3,.test-game p{margin:.25rem 0}
+
+.header .brand {flex-direction:column;gap:2px;align-items:center}
+.header .brand-symbol {width:70px;height:36px;background:url('./west-prime-transparent.png') 6.62% 51% / 280% auto no-repeat}
+.header .brand-symbol img {display:none}
+.header .brand-wordmark {font-size:13px;line-height:1.15;color:var(--ink);letter-spacing:.07em}
+.hero-brand {
+  position:absolute;top:50%;right:4%;width:min(52%,850px);transform:translateY(-50%);
+  display:grid;grid-template-columns:770fr 1159fr;align-items:center;gap:2%;
+}
+.hero-brand span {
+  display:block;background-image:url('./west-prime-transparent.png');background-repeat:no-repeat;
+  opacity:.38;
+}
+.hero-goggles {aspect-ratio:770/395;background-size:280.52% auto;background-position:6.62% 51.35%}
+.hero-signature {aspect-ratio:1159/300;background-size:186.37% auto;background-position:90.11% 43%}
+@media (hover:hover) and (pointer:fine) {
+  .hero-brand span:hover {opacity:.95}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero-brand span {transition:transform .24s ease-out,opacity .24s ease-out}
+  .hero-brand span:hover {transform:translateY(-4px) scale(1.035)}
+}
+@media(max-width:760px){
+  .hero-brand {width:min(78%,430px);right:6%;top:22px;transform:none}
+}

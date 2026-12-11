@@ -2,6 +2,11 @@
   const dialog = document.getElementById('help-dialog');
   const openButtons = document.querySelectorAll('[data-help]');
   let trigger = null;
+  const catalog = document.getElementById('simuladores');
+  dialog.querySelector('a[href="#simuladores"]').addEventListener('click', () => {
+    trigger = catalog;
+    dialog.close();
+  });
   for (const button of openButtons) {
     button.addEventListener('click', () => {
       trigger = button;
@@ -17,6 +22,6 @@
   });
   dialog.addEventListener('close', () => {
     document.body.classList.remove('dialog-open');
-    trigger?.focus();
+    trigger?.focus({preventScroll:true});
   });
 })();
