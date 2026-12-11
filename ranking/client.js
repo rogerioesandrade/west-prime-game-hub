@@ -27,7 +27,7 @@ function enableSharedRanking(endpoint, publishableKey = '') {
   let getting = false;
   let received = false;
   entries = [];
-  document.getElementById('rank-title').textContent = 'Ranking geral · 3.4';
+  document.getElementById('rank-title').textContent = 'Ranking geral';
   showRows(document.getElementById('leaders'), 10);
   empty.hidden = false;
   empty.textContent = 'Carregando recordes…';
@@ -68,13 +68,14 @@ function enableSharedRanking(endpoint, publishableKey = '') {
     event.preventDefault();
     const name = nameKey(field.value);
     if (mode!=='ranked' || saving || submitted) return;
-    if (!name) { field.setCustomValidity('Digite seu nome.'); field.reportValidity(); return; }
+    if (!/^[A-Z]{1,10}$/.test(name)) { field.setCustomValidity('Digite seu nome.'); field.reportValidity(); return; }
     if(!runToken){
       status.textContent='Esta partida não tem registro de início online. Inicie uma nova ranqueada com internet para disputar o ranking.';
-      const back=document.getElementById('rank-return');back.hidden=false;return;
+      return;
     }
     saving = true;
-    const button = form.querySelector('button');
+    const button = document.getElementById('register-score');
+    const skip = document.getElementById('skip-score');skip.disabled=true;
     button.disabled = true;
     status.textContent = 'Registrando placar…';
     try {
@@ -83,7 +84,7 @@ function enableSharedRanking(endpoint, publishableKey = '') {
     } catch {
       status.textContent = 'Não foi possível enviar. Confira a conexão e tente novamente.';
       saving = false;
-      button.disabled = false;
+      skip.disabled=false;button.disabled=false;
       return;
     }
     submitted = true;
