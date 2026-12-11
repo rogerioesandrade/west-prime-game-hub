@@ -3,6 +3,7 @@ function enableSharedRanking(endpoint, publishableKey = '') {
   if (publishableKey && new URL(endpoint).pathname.endsWith('/super_west_ranking')) {
     endpoint = new URL('super_west_ranking_v3', endpoint).href;
   }
+  sharedBoard=true;
   const form = document.getElementById('entry-form');
   const field = document.getElementById('arcade-name');
   const status = document.getElementById('rank-status');
@@ -36,7 +37,7 @@ function enableSharedRanking(endpoint, publishableKey = '') {
     if (!Array.isArray(rows)) throw new Error('Resposta inválida');
     if (version !== revision) return;
     entries = bestScores(rows);
-    received = true;
+    received = true;boardReady=true;attachTarget();
     showRows(document.getElementById('leaders'), 10);
     showRows();
     empty.textContent = 'Nenhum placar registrado';
@@ -60,7 +61,7 @@ function enableSharedRanking(endpoint, publishableKey = '') {
   form.onsubmit = async event => {
     event.preventDefault();
     const name = nameKey(field.value);
-    if (saving || submitted) return;
+    if (mode!=='ranked' || saving || submitted) return;
     if (!name) { field.setCustomValidity('Digite seu nome.'); field.reportValidity(); return; }
     saving = true;
     const button = form.querySelector('button');
@@ -78,8 +79,8 @@ function enableSharedRanking(endpoint, publishableKey = '') {
     submitted = true;
     saving = false;
     const place = entries.findIndex(row => row.name === name) + 1;
+    finishSlot();
     if (api && !closed) {
-      api.LMSSetValue('cmi.suspend_data','');
       api.LMSSetValue('cmi.core.lesson_status','completed');
       api.LMSSetValue('cmi.core.exit','');
       api.LMSCommit('');
